@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "drawio": {
+      "type": "http",
+      "url": "https://drawio-mcp-own.drawio-mcp-app.workers.dev/mcp"
+    },
+    "excalidraw": {
+      "type": "http",
+      "url": "https://excalidraw-mcp-seven-blue.vercel.app/mcp"
+    }
+  }
+}
