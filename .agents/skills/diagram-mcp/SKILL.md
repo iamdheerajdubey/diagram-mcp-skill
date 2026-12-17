@@ -51,4 +51,4 @@ Two remote MCP servers draw diagrams. Server URLs are in `.pi/mcp.json`. Never h
 
 - No image rendering, so no true visual feedback loop yet.
 - No saved-file step: the diagram lives at the returned link, not in a repo file.
-- Pi connects and lists the tools (tested). A full drawing run through a model is not tested.
+- draw.io run through Pi with a model worked (skill read, shapes searched, diagram created). Excalidraw not yet run end to end.

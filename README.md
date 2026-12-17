@@ -18,4 +18,4 @@ Skill plus connection details for two self-hosted diagram servers, laid out for 
 
 No keys needed. The servers are public and hold no data. They run on free plans and need no keep-alive pings.
 
-Tested: `pi mcp list` connects to both and lists 4 + 5 tools. Not yet tested: a full model-driven drawing.
+Tested: `pi mcp list` connects to both (4 + 5 tools). A Pi run with a real model read the skill, searched shapes, called `create_diagram` and returned an app.diagrams.net link. Not yet tested: Excalidraw end to end, and diagram quality (nobody has looked at the picture).
