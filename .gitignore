@@ -1,2 +1,7 @@
 diagrams/*
 !diagrams/.gitkeep
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*

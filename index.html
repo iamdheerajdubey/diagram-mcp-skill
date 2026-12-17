@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Diagram Press</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/press.css">
+  <script type="module" src="/press.js"></script>
+</head>
+<body>
+  <main>
+    <aside aria-label="Chat">
+      <header>
+        <img src="/favicon.svg" width="24" height="24" alt="">
+        <strong>Diagram Press</strong>
+        <form action="/logout" method="post"><button>Sign out</button></form>
+      </header>
+      <div id="conversation" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+      <p role="status"></p>
+      <form id="chat">
+        <textarea id="prompt" aria-label="Diagram request" rows="3" maxlength="12000" required placeholder="Describe a network or a process"></textarea>
+        <div class="actions">
+          <button type="button" id="improve" title="Tidy the layout, shorten labels and reduce crossing lines" disabled>Improve</button>
+          <button class="primary" id="send" disabled>Draw</button>
+        </div>
+      </form>
+      <small>Your request and the current diagram are sent to AI. Leave out sensitive information.</small>
+    </aside>
+    <article>
+      <nav aria-label="Diagram actions">
+        <button id="new"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>New</button>
+        <button id="open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3.5M6.5 7 10 3.5 13.5 7M3.5 12.5V15A1.5 1.5 0 0 0 5 16.5h10a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></svg>Import</button>
+        <input hidden type="file" accept=".drawio,.xml,.json,.excalidraw">
+        <button class="icon" id="undo" disabled aria-label="Undo" title="Undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3.5 7.5 7 11M3.5 7.5h8.25a4.25 4.25 0 0 1 0 8.5H7.5"/></svg></button>
+        <button class="icon" id="redo" disabled aria-label="Redo" title="Redo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l3.5 3.5L13 11M16.5 7.5H8.25a4.25 4.25 0 0 0 0 8.5h4.25"/></svg></button>
+        <div class="downloads">
+          <a hidden id="editable">Save .excalidraw</a>
+          <a id="pdf">Save PDF</a>
+          <a id="png">Save PNG</a>
+        </div>
+      </nav>
+      <div class="heading">
+        <h1 id="title">Untitled diagram</h1>
+        <div class="details">
+          <label for="style">Drawn in</label>
+          <select id="style"><option value="formal">draw.io</option><option value="sketch">Excalidraw</option></select>
+          <label id="cables" hidden><input type="checkbox" id="table" checked>Link table</label>
+          <span id="size"></span>
+          <div class="zoom">
+            <button class="icon" id="less" disabled aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11"/></svg></button>
+            <button id="fit" disabled>Fit</button>
+            <button class="icon" id="more" disabled aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <section id="sheet" aria-label="Diagram preview">
+        <div id="empty">
+          <p>Describe what you need in the chat, or start from one of these.</p>
+          <button id="example">
+            <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 13v6M32 27v4M14 33v-2h36v2"/><path class="mint" d="M24.5 13a4 4 0 0 1-.5-8 6 6 0 0 1 11-1.5A5 5 0 0 1 40 13z"/><rect class="peach" x="24" y="19" width="16" height="8" rx="1.5"/><rect class="sky" x="6" y="33" width="16" height="8" rx="1.5"/><rect class="sky" x="42" y="33" width="16" height="8" rx="1.5"/></svg>
+            <b>Small office network</b><span>Opens a finished example</span>
+          </button>
+          <button data-prompt="Draw a campus network: two core switches as a redundant pair, two distribution switches, and four access switches. Each access switch connects to both distribution switches.">
+            <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M26 9h12M19 13l-9 18M19 13l11 18M45 13 34 31M45 13l9 18M19 13l35 18M45 13 10 31"/><rect class="lavender" x="12" y="5" width="14" height="8" rx="1.5"/><rect class="lavender" x="38" y="5" width="14" height="8" rx="1.5"/><rect class="sky" x="3" y="31" width="14" height="8" rx="1.5"/><rect class="sky" x="25" y="31" width="14" height="8" rx="1.5"/><rect class="sky" x="47" y="31" width="14" height="8" rx="1.5"/></svg>
+            <b>Redundant campus</b><span>Core pair, distribution and access switches with dual uplinks</span>
+          </button>
+          <button data-prompt="Draw two branch offices connected to a data centre by site-to-site VPN over the internet. Each branch has a firewall, a switch and an access point. The data centre has a firewall, a core switch and two servers.">
+            <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M17 12h8M17 32h5M42 22h6"/><rect class="peach" x="3" y="8" width="14" height="8" rx="1.5"/><rect class="peach" x="3" y="28" width="14" height="8" rx="1.5"/><path class="mint" d="M25 32a6 6 0 0 1-1-12 9 9 0 0 1 16-4 8 8 0 0 1 0 16z"/><rect class="lavender" x="48" y="15" width="13" height="14" rx="1.5"/></svg>
+            <b>Branches over VPN</b><span>Two branch offices connected to a data centre</span>
+          </button>
+          <button data-prompt="Draw a troubleshooting flowchart for a user with no network access: check link light, IP address, default gateway, DNS, then escalate.">
+            <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M17 15h7M42 15h6M33 24v8"/><rect class="mint" x="3" y="10" width="14" height="10" rx="5"/><path class="yellow" d="m33 6 9 9-9 9-9-9z"/><rect class="sky" x="48" y="10" width="13" height="10" rx="1.5"/><rect class="peach" x="25" y="32" width="16" height="8" rx="1.5"/></svg>
+            <b>No network access</b><span>Troubleshooting steps from link light to DNS</span>
+          </button>
+        </div>
+        <img hidden alt="Rendered diagram" id="preview">
+      </section>
+    </article>
+  </main>
+</body>
+</html>
