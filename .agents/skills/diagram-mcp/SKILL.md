@@ -41,6 +41,19 @@ Two remote MCP servers draw diagrams. Server URLs are in `.pi/mcp.json`. Never h
 - The servers are public. Do not put secrets, passwords or customer data into a diagram.
 - These servers draw inline in apps that support MCP Apps. In other harnesses you get XML or a link instead. Always give the user the link or the saved file.
 
+## If the tools are missing
+
+- If the `drawio` or `excalidraw` tools are not available (the server may still be starting), say so and ask the user to retry in a moment. Do not silently hand-write the diagram instead.
+
+## Saving files
+
+- Save every finished diagram into the `diagrams/` folder of this repo, so the user keeps a file.
+- draw.io: write the `xml` value from the `create_diagram` result to `diagrams/<short-name>.drawio`. Write it exactly as returned. The user can open it in draw.io.
+- Excalidraw: write the elements as JSON to `diagrams/<short-name>.excalidraw`.
+- Use lowercase names with dashes, for example `core-network-topology.drawio`. Do not overwrite an existing file unless the user asks. Add `-v2`, `-v3` instead.
+- `diagrams/` is git-ignored on purpose, because this repo is public. Never remove that rule or commit diagrams here without the user's approval.
+- Tell the user the saved file path and the link.
+
 ## Checking your own work
 
 - The servers return text (draw.io XML or Excalidraw elements), not a picture. You cannot see the result.
@@ -50,5 +63,5 @@ Two remote MCP servers draw diagrams. Server URLs are in `.pi/mcp.json`. Never h
 ## Known gaps (improve here)
 
 - No image rendering, so no true visual feedback loop yet.
-- No saved-file step: the diagram lives at the returned link, not in a repo file.
+- Files are saved as XML or JSON only. No PNG yet.
 - draw.io run through Pi with a model worked (skill read, shapes searched, diagram created). Excalidraw not yet run end to end.
