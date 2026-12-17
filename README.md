@@ -18,6 +18,8 @@ Skill plus connection details for two self-hosted diagram servers, laid out for 
 
 Diagrams the agent makes are saved in `diagrams/` (git-ignored, so nothing is published by accident).
 
+`tools/export-diagram.mjs` turns a saved `.drawio` file into PNG and PDF. It needs the [draw.io desktop app](https://github.com/jgraph/drawio-desktop/releases) and Node 18+.
+
 No keys needed. The servers are public and hold no data. They run on free plans and need no keep-alive pings.
 
-Tested: `pi mcp list` connects to both (4 + 5 tools). A Pi run with a real model read the skill, searched shapes, called `create_diagram` and returned an app.diagrams.net link. Not yet tested: Excalidraw end to end, and diagram quality (nobody has looked at the picture).
+Tested: `pi mcp list` connects to both (4 + 5 tools). A Pi run with a real model read the skill, searched shapes, called `create_diagram` and returned an app.diagrams.net link. Excalidraw also ran end to end (drawn and saved). PNG/PDF export tested for draw.io only. Not yet done: PNG/PDF for Excalidraw.

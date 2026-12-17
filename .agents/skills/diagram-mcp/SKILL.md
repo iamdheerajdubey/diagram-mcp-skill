@@ -49,10 +49,12 @@ Two remote MCP servers draw diagrams. Server URLs are in `.pi/mcp.json`. Never h
 
 - Save every finished diagram into the `diagrams/` folder of this repo, so the user keeps a file.
 - draw.io: write the `xml` value from the `create_diagram` result to `diagrams/<short-name>.drawio`. Write it exactly as returned. The user can open it in draw.io.
-- Excalidraw: write the elements as JSON to `diagrams/<short-name>.excalidraw`.
+- Excalidraw: write the elements you sent to `create_view` as JSON to `diagrams/<short-name>.elements.json`. This is the server's shorthand format. It does NOT open directly in excalidraw.com. Say so to the user.
 - Use lowercase names with dashes, for example `core-network-topology.drawio`. Do not overwrite an existing file unless the user asks. Add `-v2`, `-v3` instead.
 - `diagrams/` is git-ignored on purpose, because this repo is public. Never remove that rule or commit diagrams here without the user's approval.
-- Tell the user the saved file path and the link.
+- draw.io only: after saving, run `node tools/export-diagram.mjs diagrams/<name>.drawio both`. It writes a `.png` and a `.pdf` next to the file. It needs the draw.io desktop app installed on the machine. If it reports the app is missing, tell the user and skip.
+- If you can view images, look at the PNG once and fix obvious problems (overlaps, cut-off text) by redrawing. If you cannot view images, do not claim the layout is good.
+- Tell the user the saved file paths and the link.
 
 ## Checking your own work
 
@@ -63,5 +65,6 @@ Two remote MCP servers draw diagrams. Server URLs are in `.pi/mcp.json`. Never h
 ## Known gaps (improve here)
 
 - No image rendering, so no true visual feedback loop yet.
-- Files are saved as XML or JSON only. No PNG yet.
+- PNG/PDF export works for draw.io only (needs the draw.io desktop app). Excalidraw has no PNG/PDF export yet.
+- Excalidraw files are saved as shorthand JSON, which excalidraw.com cannot open directly.
 - draw.io run through Pi with a model worked (skill read, shapes searched, diagram created). Excalidraw not yet run end to end.
