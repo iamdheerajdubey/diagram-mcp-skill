@@ -1,0 +1,15 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "drawio": {
+      "url": "https://drawio-mcp-own.drawio-mcp-app.workers.dev/mcp",
+      "description": "Create editable draw.io diagrams (network topology, cloud architecture, flowcharts)",
+      "exposure": "direct"
+    },
+    "excalidraw": {
+      "url": "https://excalidraw-mcp-seven-blue.vercel.app/mcp",
+      "description": "Create quick hand-drawn Excalidraw sketches",
+      "exposure": "direct"
+    }
+  }
+}

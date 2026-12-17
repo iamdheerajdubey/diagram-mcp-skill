@@ -1,22 +1,21 @@
 # diagram-mcp-skill
 
-Skill plus connection details for two self-hosted diagram servers.
+Skill plus connection details for two self-hosted diagram servers, laid out for the Pi agent.
 
 | Server | Hosted on | Source fork |
 |---|---|---|
 | draw.io | Cloudflare Workers | github.com/iamdheerajdubey/drawio-mcp |
 | Excalidraw | Vercel | github.com/iamdheerajdubey/excalidraw-mcp |
 
-## Use it
+## Use it with Pi
 
 1. Clone this repo.
-2. Point your agent harness at `mcp.json` (remote HTTP MCP servers).
-3. Copy `skills/diagram-mcp/` into your harness's skills folder (for example `.claude/skills/` or `.agents/skills/`).
+2. Run `pi` inside the folder and approve project trust when asked.
+3. Run `pi mcp list` to confirm both servers show "connected".
 
-No keys are needed. The servers are public and hold no data.
+- `.pi/mcp.json`: the two server URLs (the only place to change them).
+- `.agents/skills/diagram-mcp/SKILL.md`: the skill. Other Agent Skills tools can read it from the same place.
 
-## Notes
+No keys needed. The servers are public and hold no data. They run on free plans and need no keep-alive pings.
 
-- The servers run on free plans and need no keep-alive pings.
-- To change a server URL, edit `mcp.json` only.
-- The draw.io fork uses `wrangler.own.toml` for deployment to our own Cloudflare account (see the fork).
+Tested: `pi mcp list` connects to both and lists 4 + 5 tools. Not yet tested: a full model-driven drawing.

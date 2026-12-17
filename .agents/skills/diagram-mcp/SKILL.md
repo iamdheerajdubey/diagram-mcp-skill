@@ -5,7 +5,7 @@ description: Create and edit diagrams (flowcharts, architecture, network topolog
 
 # Diagram MCP
 
-Two remote MCP servers draw diagrams. Server URLs are in `mcp.json` at the repo root. Never hard-code URLs elsewhere.
+Two remote MCP servers draw diagrams. Server URLs are in `.pi/mcp.json`. Never hard-code URLs elsewhere.
 
 ## Pick the server
 
@@ -41,7 +41,14 @@ Two remote MCP servers draw diagrams. Server URLs are in `mcp.json` at the repo 
 - The servers are public. Do not put secrets, passwords or customer data into a diagram.
 - These servers draw inline in apps that support MCP Apps. In other harnesses you get XML or a link instead. Always give the user the link or the saved file.
 
+## Checking your own work
+
+- The servers return text (draw.io XML or Excalidraw elements), not a picture. You cannot see the result.
+- After creating, re-read the returned XML and check: every box has a label, every line has both ends connected, no two boxes share the same x/y position.
+- If the user reports a visual problem, fix the XML and call `create_diagram` again. Do not claim a diagram looks right unless the user or a rendered image confirmed it.
+
 ## Known gaps (improve here)
 
-- Not tested inside a Pi harness yet.
+- No image rendering, so no true visual feedback loop yet.
 - No saved-file step: the diagram lives at the returned link, not in a repo file.
+- Pi connects and lists the tools (tested). A full drawing run through a model is not tested.
