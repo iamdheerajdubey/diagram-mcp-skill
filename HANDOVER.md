@@ -27,7 +27,7 @@ Main files: `functions/api/diagram.js` (AI instructions and self-check), `graph.
 2. **"How does X reach Y?"** was answered in words only. In a diagram app it should also draw the path.
 3. **Areas:** the Internet was once placed inside the customer's site.
 4. **OSPF costs** end up only in the table. They belong on the link.
-5. **Not seen working yet:** the made-up address check with the real model, and the request "What would you improve first?" followed by "ok draw that".
+5. **Not seen working yet:** the made-up address check with the real model. Also, in one open design the AI left an access switch with nothing attached and did not mention that the single core switch was a weak point.
 6. View the second set of drawings in both styles, then build, test, deploy and check the live login.
 
 ### Rule for improving the AI
